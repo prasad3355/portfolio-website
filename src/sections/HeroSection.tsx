@@ -285,7 +285,7 @@ export function HeroSection() {
         {/* Portrait with smooth entrance, gentle float, hover zoom, and subtle 3D tilt */}
         <motion.div
           style={prefersReducedMotion ? undefined : { y: portraitY }}
-          className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-md lg:justify-self-end"
+          className="relative mx-auto w-full max-w-[270px] sm:max-w-[300px] lg:col-span-5 lg:max-w-[330px] lg:justify-self-end"
         >
           {/* Minimal floating editorial accent nodes */}
           {!prefersReducedMotion && (
@@ -322,7 +322,7 @@ export function HeroSection() {
             >
               <TiltCard maxTilt={3} className="group/portrait rounded-2xl">
                 <div className="relative overflow-hidden rounded-2xl border border-border-strong bg-surface p-2 shadow-[0_32px_85px_-28px_rgba(0,0,0,0.9)] transition-colors duration-200 group-hover/portrait:border-accent-border/70">
-                  <div className="relative aspect-[4/4.3] overflow-hidden rounded-xl bg-surface-elevated">
+                  <div className="relative aspect-square overflow-hidden rounded-xl bg-surface-elevated">
                     <motion.img
                       src={profile.avatar}
                       alt={profile.avatarAlt}
