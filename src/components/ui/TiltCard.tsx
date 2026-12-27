@@ -16,14 +16,14 @@ interface TiltCardProps {
 }
 
 /**
- * GPU-friendly 3D perspective tilt wrapper using Framer Motion values
- * (zero React re-renders on pointer move). Automatically disables tilt on
- * touch devices and when prefers-reduced-motion is enabled.
+ * Responsive, subtle 3D tilt wrapper using Framer Motion values
+ * (zero React re-renders on pointer move). Disables tilt on touch devices
+ * and when prefers-reduced-motion is enabled.
  */
 export function TiltCard({
   children,
   className = '',
-  maxTilt = 4.5,
+  maxTilt = 3,
   glare = true,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -37,17 +37,17 @@ export function TiltCard({
 
   const rotateX = useSpring(rawRotateX, SPRING_TILT)
   const rotateY = useSpring(rawRotateY, SPRING_TILT)
-  const glareOpacity = useSpring(rawGlareOpacity, { stiffness: 180, damping: 24 })
+  const glareOpacity = useSpring(rawGlareOpacity, { stiffness: 380, damping: 32 })
 
-  const glareBackground = useMotionTemplate`radial-gradient(420px circle at ${rawGlareX}% ${rawGlareY}%, rgba(249, 115, 22, 0.11), rgba(255, 255, 255, 0.03) 38%, transparent 70%)`
+  const glareBackground = useMotionTemplate`radial-gradient(340px circle at ${rawGlareX}% ${rawGlareY}%, rgba(249, 115, 22, 0.075), rgba(255, 255, 255, 0.02) 42%, transparent 72%)`
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     if (prefersReducedMotion || event.pointerType !== 'mouse' || !ref.current) {
       return
     }
     const rect = ref.current.getBoundingClientRect()
-    const px = (event.clientX - rect.left) / rect.width
-    const py = (event.clientY - rect.top) / rect.height
+    const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width))
+    const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height))
 
     rawRotateX.set((0.5 - py) * maxTilt * 2)
     rawRotateY.set((px - 0.5) * maxTilt * 2)
@@ -63,7 +63,7 @@ export function TiltCard({
   }
 
   return (
-    <div style={{ perspective: 1100 }} className="w-full">
+    <div style={{ perspective: 1200 }} className="w-full">
       <motion.div
         ref={ref}
         onPointerMove={handlePointerMove}

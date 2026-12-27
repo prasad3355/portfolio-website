@@ -124,7 +124,7 @@ function FeaturedShowcaseCard({
   const currentShot = gallery[activeShot] ?? gallery[0]
 
   return (
-    <TiltCard maxTilt={2.6} className="rounded-3xl">
+    <TiltCard maxTilt={1.6} className="rounded-3xl">
       <article
         className={`group grid overflow-hidden rounded-3xl border bg-surface transition-all duration-200 hover:shadow-[0_24px_65px_-28px_rgba(249,115,22,0.18)] lg:grid-cols-12 ${
           isPrimary
@@ -267,7 +267,7 @@ function FeaturedShowcaseCard({
 
 function CompactProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <TiltCard maxTilt={2.2} className="rounded-2xl">
+    <TiltCard maxTilt={1.4} className="rounded-2xl">
       <article className="group grid gap-6 overflow-hidden rounded-2xl border border-border bg-surface p-4 transition-all duration-200 hover:border-border-strong hover:shadow-[0_20px_50px_-28px_rgba(0,0,0,0.85)] sm:p-5 md:grid-cols-12 md:items-center">
       <div className="md:col-span-5">
         {project.caseStudyUrl ? (

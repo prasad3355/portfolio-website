@@ -15,9 +15,9 @@ export const SPRING_SMOOTH = {
 }
 
 export const SPRING_TILT = {
-  stiffness: 220,
-  damping: 22,
-  mass: 0.5,
+  stiffness: 480,
+  damping: 38,
+  mass: 0.35,
 }
 
 export const VIEWPORT_ONCE = {
