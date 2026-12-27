@@ -1,8 +1,14 @@
+import { motion } from 'framer-motion'
 import { ArrowLeftRight } from 'lucide-react'
 import { skillCategories, type SkillItem } from '@/data/skills'
 import { BrandIcon } from '@/components/ui/BrandIcon'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+import {
+  staggerContainer,
+  staggerItemScale,
+  VIEWPORT_ONCE,
+} from '@/components/ui/motion'
 
 function PythonMark({ size = 22 }: { size?: number }) {
   return (
@@ -87,7 +93,8 @@ export function TechStackSection() {
           {skillCategories.map((category, idx) => (
             <Reveal
               key={category.id}
-              delay={idx * 0.06}
+              variant={idx % 2 === 0 ? 'up' : 'scale'}
+              delay={idx * 0.05}
               className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10"
             >
               <div className="lg:col-span-4">
@@ -101,21 +108,30 @@ export function TechStackSection() {
               </div>
 
               <div className="lg:col-span-8">
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                <motion.div
+                  variants={staggerContainer}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={VIEWPORT_ONCE}
+                  className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4"
+                >
                   {category.skills.map((skill) => (
-                    <div
+                    <motion.div
                       key={skill.name}
-                      className="group flex items-center gap-3 rounded-xl border border-border bg-bg/60 px-3 py-2.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-elevated"
+                      variants={staggerItemScale}
+                      whileHover={{ y: -3 }}
+                      transition={{ duration: 0.16 }}
+                      className="group flex items-center gap-3 rounded-xl border border-border bg-bg/60 px-3 py-2.5 transition-colors duration-150 hover:border-accent-border/60 hover:bg-surface-elevated"
                     >
-                      <span className="transition-transform duration-150 group-hover:scale-110">
+                      <span className="transition-transform duration-200 group-hover:scale-110">
                         <SkillLogo skill={skill} />
                       </span>
                       <span className="truncate text-sm font-medium text-text-primary">
                         {skill.name}
                       </span>
-                    </div>
+                    </motion.div>
                   ))}
-                </div>
+                </motion.div>
 
                 <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-text-muted">
                   {category.capabilities.map((capability) => (

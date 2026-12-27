@@ -12,7 +12,8 @@ import {
 import { BrandIcon } from '@/components/ui/BrandIcon'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { MOTION_EASE } from '@/components/ui/motion'
+import { TiltCard } from '@/components/ui/TiltCard'
+import { CINEMATIC_EASE, MOTION_EASE } from '@/components/ui/motion'
 
 function statusClasses(status: ProjectStatus) {
   switch (status) {
@@ -123,13 +124,14 @@ function FeaturedShowcaseCard({
   const currentShot = gallery[activeShot] ?? gallery[0]
 
   return (
-    <article
-      className={`group grid overflow-hidden rounded-3xl border bg-surface transition-all duration-200 hover:-translate-y-0.5 lg:grid-cols-12 ${
-        isPrimary
-          ? 'border-accent-border/80 hover:border-accent'
-          : 'border-border-strong hover:border-accent-border/60'
-      }`}
-    >
+    <TiltCard maxTilt={2.6} className="rounded-3xl">
+      <article
+        className={`group grid overflow-hidden rounded-3xl border bg-surface transition-all duration-200 hover:shadow-[0_24px_65px_-28px_rgba(249,115,22,0.18)] lg:grid-cols-12 ${
+          isPrimary
+            ? 'border-accent-border/80 hover:border-accent'
+            : 'border-border-strong hover:border-accent-border/70'
+        }`}
+      >
       {/* Visual Preview & Optional Gallery Selector */}
       <div
         className={`flex flex-col gap-3 p-4 sm:p-5 lg:col-span-7 lg:p-6 ${
@@ -259,12 +261,14 @@ function FeaturedShowcaseCard({
         <ProjectActions project={project} />
       </div>
     </article>
+    </TiltCard>
   )
 }
 
 function CompactProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <article className="group grid gap-6 overflow-hidden rounded-2xl border border-border bg-surface p-4 transition-colors duration-200 hover:border-border-strong sm:p-5 md:grid-cols-12 md:items-center">
+    <TiltCard maxTilt={2.2} className="rounded-2xl">
+      <article className="group grid gap-6 overflow-hidden rounded-2xl border border-border bg-surface p-4 transition-all duration-200 hover:border-border-strong hover:shadow-[0_20px_50px_-28px_rgba(0,0,0,0.85)] sm:p-5 md:grid-cols-12 md:items-center">
       <div className="md:col-span-5">
         {project.caseStudyUrl ? (
           <Link
@@ -342,6 +346,7 @@ function CompactProjectCard({ project }: { project: ProjectItem }) {
         <ProjectActions project={project} />
       </div>
     </article>
+    </TiltCard>
   )
 }
 
@@ -354,7 +359,7 @@ export function ProjectsSection() {
   )
 
   return (
-    <section id="projects" className="section-padding border-b border-border">
+    <section id="projects" className="section-padding overflow-x-clip border-b border-border">
       <div className="container-shell">
         <SectionHeading
           index="01"
@@ -365,7 +370,11 @@ export function ProjectsSection() {
 
         <div className="space-y-8">
           {featuredProjects.map((project, idx) => (
-            <Reveal key={project.id} delay={idx * 0.08}>
+            <Reveal
+              key={project.id}
+              variant={idx === 0 ? 'left' : 'right'}
+              delay={idx * 0.06}
+            >
               <FeaturedShowcaseCard
                 project={project}
                 reverse={idx === 1}
@@ -374,13 +383,19 @@ export function ProjectsSection() {
           ))}
 
           {additionalProjects.length > 0 && (
-            <Reveal delay={0.08} className="pt-6">
-              <div className="mb-5 flex items-center gap-4">
+            <Reveal variant="scale" delay={0.08} className="pt-6">
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.5, ease: CINEMATIC_EASE }}
+                className="mb-5 flex items-center gap-4"
+              >
                 <span className="font-mono text-xs uppercase tracking-[0.18em] text-text-muted">
                   Earlier Work
                 </span>
                 <span className="h-px flex-1 bg-border" aria-hidden="true" />
-              </div>
+              </motion.div>
               <div className="space-y-5">
                 {additionalProjects.map((project) => (
                   <CompactProjectCard key={project.id} project={project} />

@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { profile } from '@/data/profile'
 import { SocialGlyph } from '@/components/ui/SocialGlyph'
+import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { MOTION_EASE } from '@/components/ui/motion'
 
 const sectionNav = [
@@ -54,6 +55,7 @@ export function Layout() {
             : 'border-transparent bg-bg/60 backdrop-blur-md'
         }`}
       >
+        <ScrollProgressBar />
         <nav
           aria-label="Primary navigation"
           className="container-shell flex h-[4.25rem] items-center justify-between"

@@ -26,10 +26,10 @@ export function InsightsSection() {
 
         <div className="grid gap-6 md:grid-cols-3">
           {insights.map((post, idx) => (
-            <Reveal key={post.slug} delay={idx * 0.06}>
+            <Reveal key={post.slug} variant="scale" delay={idx * 0.08}>
               <Link
                 to="/insights"
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-elevated/60"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-200 hover:-translate-y-1 hover:border-border-strong hover:bg-surface-elevated/60 hover:shadow-[0_22px_50px_-28px_rgba(0,0,0,0.9)]"
               >
                 <div className="aspect-[16/10] overflow-hidden border-b border-border bg-surface-elevated">
                   <img
